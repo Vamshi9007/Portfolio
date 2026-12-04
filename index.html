@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,8 @@
     />
     <script>
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'
+        // Light by default; dark only if the visitor picked it with the toggle
+        if (localStorage.getItem('theme-choice') === 'dark') document.documentElement.dataset.theme = 'dark'
       } catch (e) {}
     </script>
   </head>

@@ -362,8 +362,9 @@ a:hover > .nav-roll::after {
 
 /* ───────────────────────── Hero ───────────────────────── */
 
+/* Height is capped so a very tall viewport (a phone in "desktop site" mode) doesn't leave huge gaps */
 .hero {
-  min-height: 100svh;
+  min-height: min(100svh, 900px);
   padding: 96px var(--gutter) 0;
   display: flex;
   flex-direction: column;
@@ -1360,15 +1361,26 @@ a.cred-card:hover {
   right: 20px;
   bottom: 20px;
   z-index: 95;
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: #25d366;
   color: #fff;
   display: grid;
   place-items: center;
-  font-size: 1.5rem;
+  font-size: 2rem;
   box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* A phone showing the "desktop site" shrinks everything, so the button is scaled up to stay tappable */
+@media (min-width: 900px) and (max-aspect-ratio: 9 / 16) {
+  .whatsapp-float {
+    width: 132px;
+    height: 132px;
+    right: 40px;
+    bottom: 40px;
+    font-size: 4.4rem;
+  }
 }
 
 /* ───────────────────────── Responsive ───────────────────────── */
@@ -1626,10 +1638,11 @@ a.cred-card:hover {
   }
 
   .whatsapp-float {
-    width: 46px;
-    height: 46px;
-    right: 14px;
-    bottom: 14px;
+    width: 56px;
+    height: 56px;
+    right: 16px;
+    bottom: 16px;
+    font-size: 1.9rem;
   }
 }
 

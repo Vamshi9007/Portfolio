@@ -14,16 +14,29 @@ import Footer from './components/Footer'
 import { profile } from './data'
 import './App.css'
 
+// Light is the default. Dark is used only if the visitor chose it with the toggle.
+// (The key is 'theme-choice' because the older 'theme' key was saved automatically for everyone.)
+const THEME_KEY = 'theme-choice'
+
 const readTheme = () => {
   try {
-    return localStorage.getItem('theme') || 'dark'
+    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
 const App = () => {
-  const [theme, setTheme] = useState(readTheme)
+  const [theme, setThemeState] = useState(readTheme)
+  // Called only by the toggle, so the choice is remembered only when the visitor makes one.
+  const setTheme = (next) => {
+    setThemeState(next)
+    try {
+      localStorage.setItem(THEME_KEY, next)
+    } catch {
+      /* storage unavailable — theme still applies for this visit */
+    }
+  }
   const { scrollY, scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 })
   // WhatsApp button waits until the hero's own buttons are out of the way.
@@ -32,11 +45,6 @@ const App = () => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    try {
-      localStorage.setItem('theme', theme)
-    } catch {
-      /* storage unavailable — theme still applies for this visit */
-    }
   }, [theme])
 
   return (
