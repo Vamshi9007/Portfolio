@@ -1,129 +1,46 @@
-import React from 'react'
+import { motion } from 'framer-motion'
+import { skillGroups } from '../data'
+import { SectionHead } from './ui'
+import { ease } from '../motion'
 
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaReact,
-  FaJava,
-  FaDatabase
-} from 'react-icons/fa'
+const Skills = () => (
+  <section className='section skills' id='skills'>
+    <SectionHead index='02' label='Toolkit' title='What I' accent='work with.' />
 
-import { VscVscode } from 'react-icons/vsc'
-
-import {
-  SiJavascript,
-  SiSpringboot,
-  SiHibernate,
-  SiMysql,
-  SiPostgresql,
-  SiEclipseide
-} from 'react-icons/si'
-
-const Skills = () => {
-
-  const skills = [
-
-    {
-      icon: <FaHtml5 />,
-      name: 'HTML5'
-    },
-
-    {
-      icon: <FaCss3Alt />,
-      name: 'CSS3'
-    },
-
-    {
-      icon: <SiJavascript />,
-      name: 'JavaScript'
-    },
-
-    {
-      icon: <FaReact />,
-      name: 'React JS'
-    },
-
-    {
-      icon: <FaJava />,
-      name: 'Java'
-    },
-
-    {
-      icon: <SiSpringboot />,
-      name: 'Spring Boot'
-    },
-
-    {
-      icon: <SiHibernate />,
-      name: 'Hibernate'
-    },
-
-    {
-      icon: <FaDatabase />,
-      name: 'JDBC'
-    },
-
-    {
-      icon: <SiMysql />,
-      name: 'MySQL'
-    },
-
-    {
-      icon: <SiPostgresql />,
-      name: 'PostgreSQL'
-    },
-
-    {
-      icon: <FaDatabase />,
-      name: 'Oracle SQL'
-    },
-
-    {
-      icon: <VscVscode />,
-      name: 'VS Code'
-    },
-
-    {
-      icon: <SiEclipseide />,
-      name: 'Eclipse'
-    }
-
-  ]
-
-  return (
-
-    <section
-      id='skills'
-      className='section'
-    >
-
-      <h2>Skills</h2>
-
-      <div className='skills-grid'>
-
-        {
-          skills.map((skill, index) => (
-
-            <div
-              className='skill-card'
-              key={index}
-            >
-
-              <div className='skill-icon'>
-                {skill.icon}
-              </div>
-
-              <h3>{skill.name}</h3>
-
-            </div>
-
-          ))
-        }
-
-      </div>
-
-    </section>
-  )
-}
+    <div className='skill-rows'>
+      {skillGroups.map((group, gi) => (
+        <motion.div
+          className='skill-row'
+          key={group.title}
+          initial='hidden'
+          whileInView='show'
+          viewport={{ once: true, margin: '-8% 0px' }}
+        >
+          <motion.span
+            className='skill-row-line'
+            variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1 } }}
+            transition={{ duration: 1.1, ease }}
+          />
+          <div className='skill-row-head'>
+            <span className='mono'>0{gi + 1}</span>
+            <h3>{group.title}</h3>
+          </div>
+          <ul className='chips'>
+            {group.items.map((item, i) => (
+              <motion.li
+                key={item}
+                variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
+                transition={{ duration: 0.5, ease, delay: 0.15 + i * 0.04 }}
+                whileHover={{ y: -3 }}
+              >
+                {item}
+              </motion.li>
+            ))}
+          </ul>
+        </motion.div>
+      ))}
+    </div>
+  </section>
+)
 
 export default Skills

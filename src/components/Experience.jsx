@@ -1,109 +1,50 @@
-import React from 'react'
-
-import divis from '../assets/divis.png'
-import apkapay from '../assets/apkapay.jpg'
+import { useRef } from 'react'
+import { motion, useScroll } from 'framer-motion'
+import { experience } from '../data'
+import { FadeUp, SectionHead } from './ui'
 
 const Experience = () => {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.6'] })
 
   return (
+    <section className='section experience' id='experience'>
+      <SectionHead index='03' label='Experience' title='Where I’ve' accent='been.' />
 
-    <section
-      id='experience'
-      className='section'
-    >
-
-      <h2>Experience</h2>
-
-      <div className='experience-card'>
-
-        <div className='experience-top'>
-
-          <img
-            src={divis}
-            alt=''
-          />
-
-          <div>
-
-            <h3>Supervisor</h3>
-
-            <h4>DIVIS LABORATORIES · Full-time</h4>
-
-            <p>
-              Sep 2023 - Aug 2025 · 2 yrs
-            </p>
-
-            <span>
-              Visakhapatnam, Andhra Pradesh, India · Remote
-            </span>
-
-          </div>
-
+      <div className='timeline' ref={ref}>
+        <div className='timeline-track'>
+          <motion.div className='timeline-fill' style={{ scaleY: scrollYProgress }} />
         </div>
 
-        <ul>
-
-          <li>
-            Contractor Supervision and Leadership Development
-          </li>
-
-          <li>
-            Maintained operational workflows and team coordination
-          </li>
-
-          <li>
-            Assisted in process monitoring and productivity enhancement
-          </li>
-
-        </ul>
-
-      </div>
-
-      <div className='experience-card'>
-
-        <div className='experience-top'>
-
-          <img
-            src={apkapay}
-            alt=''
-          />
-
-          <div>
-
-            <h3>Android Developer Intern</h3>
-
-            <h4>Apkapay · Internship</h4>
-
-            <p>
-              Apr 2023 - Sep 2023 · 6 mos
-            </p>
-
-            <span>
-              Hyderabad, Telangana, India · On-site
+        {experience.map((job, i) => (
+          <FadeUp key={job.company} delay={0.05} className='job'>
+            <motion.span
+              className={`job-dot ${job.current ? 'is-current' : ''}`}
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true, margin: '-30% 0px' }}
+              transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+            />
+            <div className='job-when'>
+              <span className='mono'>{job.period}</span>
+              <span className='job-place'>{job.place}</span>
+              {job.current && <span className='tag-now mono'>Now</span>}
+            </div>
+            <div className='job-body'>
+              <h3>{job.role}</h3>
+              <p className='job-company'>{job.company}</p>
+              <ul>
+                {job.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+            <span className='job-index mono' aria-hidden='true'>
+              {String(experience.length - i).padStart(2, '0')}
             </span>
-
-          </div>
-
-        </div>
-
-        <ul>
-
-          <li>
-            Worked on Android application development using Java and XML
-          </li>
-
-          <li>
-            Developed UI components and integrated backend APIs
-          </li>
-
-          <li>
-            Collaborated with development teams for application testing
-          </li>
-
-        </ul>
-
+          </FadeUp>
+        ))}
       </div>
-
     </section>
   )
 }

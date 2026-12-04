@@ -1,70 +1,47 @@
-import React from 'react'
 import { motion } from 'framer-motion'
+import { FiArrowUpRight } from 'react-icons/fi'
+import { certifications, education } from '../data'
+import { FadeUp, SectionHead } from './ui'
 
-const Certifications = () => {
+const Credentials = () => (
+  <section className='section credentials' id='credentials'>
+    <SectionHead index='05' label='Education & certificates' title='Learning,' accent='on record.' />
 
-  const certificates = [
-    {
-      title: 'Android Application Development',
-      provider: 'Great Learning',
-      image:
-        'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop',
-      link: 'https://www.mygreatlearning.com/certificate/FIZUQXFF'
-    },
-    {
-      title: 'Online Computer Programming',
-      provider: 'Guvi',
-      image:
-        'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop',
-      link: '#'
-    }
-  ]
+    <div className='cred-grid'>
+      <FadeUp className='cred-card cred-card--edu'>
+        <span className='mono cred-kind'>Degree · {education.period}</span>
+        <h3>{education.degree}</h3>
+        <p>{education.school}</p>
+        <div className='cred-foot mono'>
+          <span>{education.place}</span>
+          <span>{education.detail}</span>
+        </div>
+      </FadeUp>
 
-  return (
-    <section className='section' id='certifications'>
-
-      <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        Certifications
-      </motion.h2>
-
-      <div className='certifications-grid'>
-
-        {
-          certificates.map((cert, index) => (
-
-            <motion.div
-              className='certificate-card'
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-              whileHover={{ scale: 1.03 }}
+      {certifications.map((c, i) => {
+        const Tag = c.link ? motion.a : motion.div
+        return (
+          <FadeUp key={c.title} delay={0.1 + i * 0.1}>
+            <Tag
+              className='cred-card'
+              {...(c.link ? { href: c.link, target: '_blank', rel: 'noreferrer' } : {})}
+              whileHover={{ y: -6 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             >
+              <span className='mono cred-kind'>Certificate</span>
+              <h3>{c.title}</h3>
+              <p>{c.issuer}</p>
+              {c.link && (
+                <span className='cred-link mono'>
+                  View <FiArrowUpRight />
+                </span>
+              )}
+            </Tag>
+          </FadeUp>
+        )
+      })}
+    </div>
+  </section>
+)
 
-              <img src={cert.image} alt={cert.title} />
-
-              <div className='certificate-content'>
-                <h3>{cert.title}</h3>
-                <p>{cert.provider}</p>
-
-                <a href={cert.link} target='_blank'>
-                  <button>View Certificate</button>
-                </a>
-              </div>
-
-            </motion.div>
-
-          ))
-        }
-
-      </div>
-
-    </section>
-  )
-}
-
-export default Certifications
+export default Credentials
